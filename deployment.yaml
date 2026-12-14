@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: joke-deployment
+spec:
+  replicas: 3 # i want one copy
+
+  selector:
+    matchLabels:
+      app: joke
+
+  template:
+    metadata:
+      labels:
+        app: joke
+    spec:
+      containers:
+      - name: joke-container
+        image: joke-app:2.0
+        imagePullPolicy: IfNotPresent
